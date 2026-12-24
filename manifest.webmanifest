@@ -1,0 +1,14 @@
+{
+  "name": "大学英语 · 综合复习题库",
+  "short_name": "综合英语题库",
+  "description": "视听说教程 1（第二版）前四课听力，以及选词填空、同义替换与句型专项复习，支持离线使用。",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3eee4",
+  "theme_color": "#1e2925",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
