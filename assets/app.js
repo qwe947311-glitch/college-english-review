@@ -59,6 +59,17 @@
     return arr;
   }
 
+  function randomizePracticeIds(ids) {
+    const byUnit = new Map();
+    ids.forEach(id => {
+      const unit = BY_ID[id]?.unit;
+      if (!unit) return;
+      if (!byUnit.has(unit)) byUnit.set(unit, []);
+      byUnit.get(unit).push(id);
+    });
+    return shuffle([...byUnit.keys()]).flatMap(unit => shuffle(byUnit.get(unit)));
+  }
+
   function clock(seconds) {
     const s = Math.max(0, Math.floor(seconds));
     const h = Math.floor(s / 3600);
@@ -307,7 +318,7 @@
         <span class="ordered-foot"><span>${icon("check")} 每部分顺序固定 · 进度自动保存</span><button class="ordered-go" data-action="sequence">按顺序练全部 ${total} 题 ${icon("chevron")}</button></span>
       </section>
 
-      <div class="sectionline"><span>专项练习</span><small>选一个题型，按单元或全部来练</small></div>
+      <div class="sectionline"><span>专项练习</span><small>随机题目顺序 · 可按单元或整套练</small></div>
       <section class="mode-grid">
         ${modeTiles.map(t => `<button class="mode-card tone-${t.tone}" data-action="picker" data-type="${t.type}">
           <span class="mode-head"><span class="mode-ico">${icon(t.icon)}</span><span class="mode-count">${String(t.n).padStart(2, "0")} 题</span></span>
@@ -347,14 +358,14 @@
     const acc = accuracyFor(all.map(q => q.id));
     app.innerHTML = `
       ${topbar({ title: meta.label, sub: meta.en })}
-      <section class="pagehead"><span class="eyebrow">${type === "pattern" ? "PART 03" : type === "listening" ? "PART V" : "LANGUAGE IN CONTEXT"}</span><h1>${esc(meta.label)}</h1><p>${esc(meta.description)}</p></section>
+      <section class="pagehead"><span class="eyebrow">${type === "pattern" ? "PART 03" : type === "listening" ? "PART V" : "LANGUAGE IN CONTEXT"}</span><h1>${esc(meta.label)}</h1><p>${esc(meta.description)} 专项练习每次进入都会随机打乱题目顺序。</p></section>
       <button class="all-practice" data-action="start-practice" data-type="${type}">
         <span class="all-num">${String(all.length).padStart(2, "0")}</span>
-        <span><b>整套练习</b><small>${esc(meta.how)}</small></span>
+        <span><b>整套练习</b><small>随机顺序 · ${esc(meta.how)}</small></span>
         <span class="round-go">${icon("play")}</span>
       </button>
       <div class="inline-stats"><span><b>${all.length}</b><small>题目</small></span><span><b>${uKeys.length}</b><small>单元</small></span><span><b>${acc.attempts ? acc.percent + "%" : "—"}</b><small>历史正确率</small></span></div>
-      <div class="sectionline"><span>按单元练习</span><small>顺序与原书一致</small></div>
+      <div class="sectionline"><span>按单元练习</span><small>每次进入随机打乱题目</small></div>
       <section class="unit-list">
         ${uKeys.map((key, idx) => {
           const u = BANK.units[key];
@@ -429,7 +440,7 @@
     if (action === "practice" && BANK.typeMeta[type]) {
       const qs = typeQuestions(type, unit);
       const u = unit ? ` · ${BANK.units[unit].title}` : " · 整套";
-      startSession(type, qs.map(q => q.id), `${BANK.typeMeta[type].label}${u}`);
+      startSession(type, randomizePracticeIds(qs.map(q => q.id)), `${BANK.typeMeta[type].label}${u}`);
     }
   }
 
@@ -905,7 +916,7 @@
       </section>
 
       <section class="about-card">
-        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.9</span></div>
+        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.10</span></div>
         <div class="about-counts">${counts.map(x => `<span><b>${x.n}</b><small>${esc(BANK.typeMeta[x.type].label)}</small></span>`).join("")}<span><b>${QUESTIONS.length}</b><small>总计</small></span></div>
         <ul><li><b>听力范围：</b>《全新版大学进阶英语·视听说教程 1（第二版）》前四课——Unit 1 Identity、Unit 2 Sports、Unit 3 The Night、Unit 4 Fashion；对应教材 PART V TEST YOUR LISTENING。</li><li>听力答案为上述教材照片中的手写勾选整理；原声音频未随照片提供，网站朗读不能替代原声听辨。</li><li><b>语言练习范围：</b>Unit 1–4 的 1.1、1.2 与第 3 部分 Sentence Patterns。</li><li>1.1、1.2 与 Sentence Patterns 的参考答案已按最新一组蓝色手写照片逐项校正；判分同时兼容少量合理的拼写与语法变体，参考答案以照片写法为先。</li><li><b>词库：</b>保留教材原词库的全部词条，点击任一词条可看中文含义；当前练习会用到的答案词按答案顺序排在最前面，多余选项排在后面。随机练习时，这份试卷抽到的答案词排在前面并保持该试卷顺序。</li><li>所有作答与设置保存在浏览器本机，不上传服务器。</li></ul>
       </section>`;
@@ -1091,7 +1102,7 @@
       if (!last) return;
       if (last.mode === "mock") startMode("mock");
       else if (last.mode === "sequence") startSession("sequence", [...last.ids], last.title);
-      else if (BANK.typeMeta[last.mode]) startSession(last.mode, [...last.ids], last.title);
+      else if (BANK.typeMeta[last.mode]) startSession(last.mode, randomizePracticeIds(last.ids), last.title);
       else startSession("mistakes", shuffle(last.ids), `错题重练 · ${last.ids.length} 题`);
       return;
     }
