@@ -1,5 +1,5 @@
 /* 离线缓存：优先联网拿新版本，断网时回退到缓存。 */
-const CACHE = "integrated-english-review-v4";
+const CACHE = "integrated-english-review-v5";
 const ASSETS = [
   "./index.html",
   "./manifest.webmanifest",

@@ -879,9 +879,9 @@
       </section>
 
       <section class="about-card">
-        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.3</span></div>
+        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.4</span></div>
         <div class="about-counts">${counts.map(x => `<span><b>${x.n}</b><small>${esc(BANK.typeMeta[x.type].label)}</small></span>`).join("")}<span><b>${QUESTIONS.length}</b><small>总计</small></span></div>
-        <ul><li><b>听力范围：</b>《全新版大学进阶英语·视听说教程 1（第二版）》前四课——Unit 1 Identity、Unit 2 Sports、Unit 3 The Night、Unit 4 Fashion；对应教材 PART V TEST YOUR LISTENING。</li><li>听力答案为上述教材照片中的手写勾选整理；原声音频未随照片提供，网站朗读不能替代原声听辨。</li><li><b>语言练习范围：</b>Unit 1–4 的 1.1、1.2 与第 3 部分 Sentence Patterns。</li><li>填空与句型同时保留手写答案和语法核对后的参考写法；开放句型按关键词初判，建议交卷后对照解析。</li><li>所有作答与设置保存在浏览器本机，不上传服务器。</li></ul>
+        <ul><li><b>听力范围：</b>《全新版大学进阶英语·视听说教程 1（第二版）》前四课——Unit 1 Identity、Unit 2 Sports、Unit 3 The Night、Unit 4 Fashion；对应教材 PART V TEST YOUR LISTENING。</li><li>听力答案为上述教材照片中的手写勾选整理；原声音频未随照片提供，网站朗读不能替代原声听辨。</li><li><b>语言练习范围：</b>Unit 1–4 的 1.1、1.2 与第 3 部分 Sentence Patterns。</li><li>1.1、1.2 与 Sentence Patterns 的参考答案已按最新一组蓝色手写照片逐项校正；判分同时兼容少量合理的拼写与语法变体，参考答案以照片写法为先。</li><li>所有作答与设置保存在浏览器本机，不上传服务器。</li></ul>
       </section>`;
   }
 
