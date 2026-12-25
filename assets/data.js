@@ -250,6 +250,8 @@
     "career":"n. 职业；生涯", "yield":"v. 产生；带来（收益）", "signal":"n. 信号；迹象", "vision":"n. 愿景；远见",
     "cooperation":"n. 合作；协作", "global":"adj. 全球的", "launch":"v. 推出；发起；创办", "attain":"v. 达到；实现",
     "head":"v. 领导；率领", "significant":"adj. 重要的；重大的",
+    "faculty":"n. 全体教员；院系", "undertake":"v. 承担；着手做", "collection":"n. 收集；收藏品",
+    "exclaim":"v. 惊叫；呼喊", "be prone to":"易于……；有……的倾向", "benefit":"v. 使受益；获益；n. 益处", "decline":"v. 下降；衰退；婉拒",
     "be big on":"非常喜欢；热衷于", "motivation":"n. 动力；动机", "hook":"v. 吸引；使着迷", "pursuit":"n. 追求；追寻",
     "elementary":"adj. 初级的；简单的", "folk":"adj. 民间的；民俗的；n. 民间音乐", "take over":"接管；占上风",
     "set foot in":"进入；踏进", "take charge":"负责；掌管", "muddle through":"勉强应付过去；糊里糊涂地完成",
@@ -270,9 +272,20 @@
       .filter(word => !seen.has(word) && seen.add(word));
   };
 
+  // 教材原词库中不会作为当前空格答案的多余选项；展示时排在本练习答案词之后。
+  const extraBankWords = {
+    u1: { cloze: ["pursuit", "motivation"], replace: [] },
+    u2: { cloze: ["faculty", "undertake"], replace: [] },
+    u3: { cloze: ["collection", "exclaim", "be prone to"], replace: [] },
+    u4: { cloze: ["benefit", "decline"], replace: [] }
+  };
+
   const wordBanks = Object.fromEntries(["u1","u2","u3","u4"].map(unit => [
     unit,
-    { cloze: orderedBankWords("cloze", unit), replace: orderedBankWords("replace", unit) }
+    {
+      cloze: [...orderedBankWords("cloze", unit), ...extraBankWords[unit].cloze],
+      replace: [...orderedBankWords("replace", unit), ...extraBankWords[unit].replace]
+    }
   ]));
 
   const patternBoxes = {
