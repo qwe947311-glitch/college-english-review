@@ -215,24 +215,65 @@
     { id:"p-u4-07", type:"pattern", unit:"u4", section:"3 Sentence Patterns · whatever / what 主语从句", no:3, zh:"改写：As the earth cooled down, water began to appear on its surface. This is very important to the beginning of life.", text:"{{1}}", answers:[["What is very important to the beginning of life is that water began to appear on the earth's surface as it cooled down.","What was very important to the beginning of life was that water began to appear on the earth's surface as it cooled down."]], checks:[[["what"],["important"],["beginning of life"],["water"],["appear"],["surface"]]], startsWith:["what","whatever"], tip:"用 What is/was very important … is/was that … 把后一句改为主语从句结构；原时间状语从句保留。" }
   ];
 
-  const wordBanks = {
-    u1: {
-      cloze: ["challenge","creativity","infection","insurance","predict","pursuit","sympathy","frequency","motivation","software","screen","over time","by now","come to life","corporate","do well","all the way"],
-      replace: ["pursuit","folk","motivation","take over","elementary","hook","predict","all the way","be big on"]
-    },
-    u2: {
-      cloze: ["accompany","assignment","combine","crush","embarrassed","faculty","incident","inevitable","loan","misguide","negotiate","undertake","seminar","reflect on","find one's way","stand in line","let go"],
-      replace: ["in tow","muddle through","set foot in","stay put","take charge"]
-    },
-    u3: {
-      cloze: ["splash","claim","remarkable","present","local","surge","origin","cancel","contract","frame","private","deliver","definitely","image","contact","submit","contest","outstanding","exclaim","competition","collection","numerous","amaze","throughout","flee","make it big","take control of","find out","give birth to","come out with","be prone to","find/take refuge in"],
-      replace: ["definitely","flee","surge","throughout","make it big"]
-    },
-    u4: {
-      cloze: ["attain","benefit","career","cooperation","decline","global","head","launch","signal","significant","vision","yield"],
-      replace: ["at first","appropriate","off limits","previous","thanks to"]
-    }
+  // 每个空对应的教材词库原形；词库展示顺序由题目顺序（也就是答案顺序）动态生成。
+  const wordBankForms = {
+    "c-u1-01":"creativity", "c-u1-02":"do well", "c-u1-03":"sympathy", "c-u1-04":"challenge", "c-u1-05":"over time",
+    "c-u1-06":"insurance", "c-u1-07":"come to life", "c-u1-08":"by now", "c-u1-09":"predict", "c-u1-10":"all the way",
+    "c-u1-11":"infection", "c-u1-12":"software", "c-u1-13":"corporate", "c-u1-14":"screen", "c-u1-15":"frequency",
+    "c-u2-01":"crush", "c-u2-02":"misguide", "c-u2-03":"inevitable", "c-u2-04":"assignment", "c-u2-05":"let go",
+    "c-u2-06":"loan", "c-u2-07":"stand in line", "c-u2-08":"embarrassed", "c-u2-09":"negotiate", "c-u2-10":"accompany",
+    "c-u2-11":"seminar", "c-u2-12":"find one's way", "c-u2-13":"incident", "c-u2-14":"reflect on", "c-u2-15":"combine",
+    "c-u3-01":"splash", "c-u3-02":"find out", "c-u3-03":"image", "c-u3-04":"cancel", "c-u3-05":"come out with",
+    "c-u3-06":"frame", "c-u3-07":"private", "c-u3-08":"deliver", "c-u3-09":"remarkable", "c-u3-10":"submit",
+    "c-u3-11":"local", "c-u3-12":"claim",
+    "c-u4-01":"career", "c-u4-02":"yield", "c-u4-03":"signal", "c-u4-04":"vision", "c-u4-05":"cooperation",
+    "c-u4-06":"global", "c-u4-07":"launch", "c-u4-08":"attain", "c-u4-09":"head", "c-u4-10":"significant",
+    "r-u1-01":"be big on", "r-u1-02":"all the way", "r-u1-03":"motivation", "r-u1-04":"predict", "r-u1-05":"hook",
+    "r-u1-06":"pursuit", "r-u1-07":"elementary", "r-u1-08":"folk", "r-u1-09":"take over",
+    "r-u2-01":"set foot in", "r-u2-02":"take charge", "r-u2-03":"muddle through", "r-u2-04":"stay put", "r-u2-05":"in tow",
+    "r-u3-01":"surge", "r-u3-02":"make it big", "r-u3-03":"definitely", "r-u3-04":"flee", "r-u3-05":"throughout",
+    "r-u4-01":"off limits", "r-u4-02":"at first", "r-u4-03":"previous", "r-u4-04":"thanks to", "r-u4-05":"appropriate"
   };
+
+  const glosses = {
+    "creativity":"n. 创造力；创意", "do well":"做得好；表现出色", "sympathy":"n. 同情；慰问", "challenge":"n. 挑战；难题",
+    "over time":"随着时间的推移；久而久之", "insurance":"n. 保险", "come to life":"活跃起来；恢复生气", "by now":"到现在；至今",
+    "predict":"v. 预测；预言", "all the way":"一路上；自始至终；完全", "infection":"n. 感染", "software":"n. 软件",
+    "corporate":"adj. 公司的；企业的", "screen":"n. 屏幕", "frequency":"n. 频率；发生次数",
+    "crush":"v. 压垮；使极为难过", "misguide":"v. 误导", "inevitable":"adj. 不可避免的", "assignment":"n. 作业；任务",
+    "let go":"放手；释怀", "loan":"n. 贷款", "stand in line":"排队", "embarrassed":"adj. 尴尬的；难堪的",
+    "negotiate":"v. 协商；谈判", "accompany":"v. 陪伴；陪同", "seminar":"n. 研讨会", "find one's way":"找到路；摸索着前往",
+    "incident":"n. 事件；事故", "reflect on":"反思；回顾", "combine":"v. 结合；合并",
+    "splash":"v. 使醒目刊登；使成为头条", "find out":"查明；弄清", "image":"n. 图像；画面", "cancel":"v. 取消",
+    "come out with":"出版；推出；发表", "frame":"v. 给……装框", "private":"adj. 私人的；私密的", "deliver":"v. 传递；投递；发表",
+    "remarkable":"adj. 非凡的；显著的", "submit":"v. 提交；呈送", "local":"adj. 当地的；本地的", "claim":"v. 声称；宣称",
+    "career":"n. 职业；生涯", "yield":"v. 产生；带来（收益）", "signal":"n. 信号；迹象", "vision":"n. 愿景；远见",
+    "cooperation":"n. 合作；协作", "global":"adj. 全球的", "launch":"v. 推出；发起；创办", "attain":"v. 达到；实现",
+    "head":"v. 领导；率领", "significant":"adj. 重要的；重大的",
+    "be big on":"非常喜欢；热衷于", "motivation":"n. 动力；动机", "hook":"v. 吸引；使着迷", "pursuit":"n. 追求；追寻",
+    "elementary":"adj. 初级的；简单的", "folk":"adj. 民间的；民俗的；n. 民间音乐", "take over":"接管；占上风",
+    "set foot in":"进入；踏进", "take charge":"负责；掌管", "muddle through":"勉强应付过去；糊里糊涂地完成",
+    "stay put":"留在原地；不动", "in tow":"跟随；伴随", "surge":"v. 激增；猛增", "make it big":"大获成功；出名",
+    "definitely":"adv. 肯定地；毫无疑问地", "flee":"v. 逃离；逃走", "throughout":"prep. 遍及；在整个……期间",
+    "off limits":"禁止进入的；不准涉足的", "at first":"起初；一开始", "previous":"adj. 以前的；先前的",
+    "thanks to":"多亏；由于", "appropriate":"adj. 合适的；恰当的"
+  };
+
+  const allQuestions = [...listening, ...cloze, ...replace, ...pattern];
+  allQuestions.forEach(q => { if (wordBankForms[q.id]) q.bankWord = wordBankForms[q.id]; });
+
+  const orderedBankWords = (type, unit) => {
+    const seen = new Set();
+    return allQuestions
+      .filter(q => q.type === type && q.unit === unit && q.bankWord)
+      .map(q => q.bankWord)
+      .filter(word => !seen.has(word) && seen.add(word));
+  };
+
+  const wordBanks = Object.fromEntries(["u1","u2","u3","u4"].map(unit => [
+    unit,
+    { cloze: orderedBankWords("cloze", unit), replace: orderedBankWords("replace", unit) }
+  ]));
 
   const patternBoxes = {
     u1: ["how about …?", "why not …?"],
@@ -242,8 +283,8 @@
   };
 
   window.QUESTION_BANK = {
-    units, typeMeta, directions, wordBanks, patternBoxes,
-    questions: [...listening, ...cloze, ...replace, ...pattern]
+    units, typeMeta, directions, wordBanks, glosses, patternBoxes,
+    questions: allQuestions
   };
 })();
 

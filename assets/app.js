@@ -468,7 +468,16 @@
     </article>`;
   }
 
-  function renderGroupHead(q) {
+  function wordBankFor(q, session) {
+    const seen = new Set();
+    return session.ids
+      .map(id => BY_ID[id])
+      .filter(item => item && item.type === q.type && item.unit === q.unit && item.bankWord)
+      .map(item => item.bankWord)
+      .filter(word => !seen.has(word) && seen.add(word));
+  }
+
+  function renderGroupHead(q, session) {
     const u = unitFor(q);
     if (q.type === "listening") {
       const isPassage = q.section.includes("Passage");
@@ -481,12 +490,12 @@
       </section>`;
     }
     if (q.type === "cloze" || q.type === "replace") {
-      const bank = BANK.wordBanks[q.unit]?.[q.type] || [];
+      const bank = wordBankFor(q, session);
       return `<section class="group-head text-head">
         <div class="group-kicker"><span>${q.type === "cloze" ? "1.1" : "1.2"} · FOCUSING ON LANGUAGE</span><small>${esc(u.name)} · ${esc(u.page)}</small></div>
         <h2>${esc(u.title)} <span>/ ${esc(u.subtitle)}</span></h2>
         <p class="section-name">${q.type === "cloze" ? "Fill in the blanks with words or phrases from the box. Change the form where necessary." : "Replace the underlined part with a word or phrase from the box. Make changes or additions where necessary."}</p>
-        ${bank.length ? `<details class="wordbank"><summary>${icon("book")} 查看本单元词库 <small>${bank.length} 个词 / 短语</small></summary><div class="word-chips">${bank.map(w => `<span>${esc(w)}</span>`).join("")}</div></details>` : ""}
+        ${bank.length ? `<details class="wordbank"><summary>${icon("book")} 查看本单元词库 <small>${bank.length} 个词 / 短语 · 点击看中文</small></summary><div class="word-chips">${bank.map(w => `<button type="button" class="word-chip" data-action="gloss" data-word="${esc(w)}" aria-expanded="false"><span>${esc(w)}</span></button>`).join("")}</div><div class="word-gloss" hidden aria-live="polite"></div></details>` : ""}
       </section>`;
     }
     return `<section class="group-head pattern-head">
@@ -548,7 +557,7 @@
       const q = BY_ID[id];
       const group = `${q.type}|${q.unit}|${q.section}`;
       let prefix = "";
-      if (group !== lastGroup) { prefix = renderGroupHead(q); lastGroup = group; }
+      if (group !== lastGroup) { prefix = renderGroupHead(q, session); lastGroup = group; }
       return prefix + renderQuestionCard(q, index, session);
     }).join("");
 
@@ -879,9 +888,9 @@
       </section>
 
       <section class="about-card">
-        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.4</span></div>
+        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.5</span></div>
         <div class="about-counts">${counts.map(x => `<span><b>${x.n}</b><small>${esc(BANK.typeMeta[x.type].label)}</small></span>`).join("")}<span><b>${QUESTIONS.length}</b><small>总计</small></span></div>
-        <ul><li><b>听力范围：</b>《全新版大学进阶英语·视听说教程 1（第二版）》前四课——Unit 1 Identity、Unit 2 Sports、Unit 3 The Night、Unit 4 Fashion；对应教材 PART V TEST YOUR LISTENING。</li><li>听力答案为上述教材照片中的手写勾选整理；原声音频未随照片提供，网站朗读不能替代原声听辨。</li><li><b>语言练习范围：</b>Unit 1–4 的 1.1、1.2 与第 3 部分 Sentence Patterns。</li><li>1.1、1.2 与 Sentence Patterns 的参考答案已按最新一组蓝色手写照片逐项校正；判分同时兼容少量合理的拼写与语法变体，参考答案以照片写法为先。</li><li>所有作答与设置保存在浏览器本机，不上传服务器。</li></ul>
+        <ul><li><b>听力范围：</b>《全新版大学进阶英语·视听说教程 1（第二版）》前四课——Unit 1 Identity、Unit 2 Sports、Unit 3 The Night、Unit 4 Fashion；对应教材 PART V TEST YOUR LISTENING。</li><li>听力答案为上述教材照片中的手写勾选整理；原声音频未随照片提供，网站朗读不能替代原声听辨。</li><li><b>语言练习范围：</b>Unit 1–4 的 1.1、1.2 与第 3 部分 Sentence Patterns。</li><li>1.1、1.2 与 Sentence Patterns 的参考答案已按最新一组蓝色手写照片逐项校正；判分同时兼容少量合理的拼写与语法变体，参考答案以照片写法为先。</li><li><b>词库：</b>点击任一词条可看中文含义；词条按当前练习的答案顺序排列，随机练习只展示该份试卷抽到的答案词。</li><li>所有作答与设置保存在浏览器本机，不上传服务器。</li></ul>
       </section>`;
   }
 
@@ -1043,6 +1052,22 @@
     if (action === "start-mistakes") { startMode("mistakes"); return; }
     if (action === "submit-exam") { submitSession(false); return; }
     if (action === "speak") { speakQuestion(el.dataset.qid); return; }
+    if (action === "gloss") {
+      const word = el.dataset.word;
+      const meaning = BANK.glosses?.[word] || "暂无释义";
+      const bank = el.closest(".wordbank");
+      bank?.querySelectorAll(".word-chip").forEach(btn => {
+        const active = btn === el;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-expanded", active ? "true" : "false");
+      });
+      const panel = bank?.querySelector(".word-gloss");
+      if (panel) {
+        panel.hidden = false;
+        panel.innerHTML = `<span>中文含义</span><b>${esc(word)}</b><p>${esc(meaning)}</p>`;
+      }
+      return;
+    }
     if (action === "result-filter") { state.resultFilter = el.dataset.filter; render(true); return; }
     if (action === "retry") {
       const last = state.last;
