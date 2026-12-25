@@ -168,6 +168,12 @@
     return q.answers.map(a => a[0]);
   }
 
+  function renderSourceUnderline(text) {
+    return String(text || "").split(/\[\[(.+?)\]\]/).map((part, index) =>
+      index % 2 ? `<span class="source-underline">${esc(part)}</span>` : esc(part)
+    ).join("");
+  }
+
   function displayAnswer(q, compact = false) {
     if (q.type === "listening") {
       const text = q.options[LETTERS.indexOf(q.answer)];
@@ -429,6 +435,10 @@
 
   function questionTextExam(q, session) {
     if (q.type === "listening") return "听问题，选择最佳答案";
+    if (q.type === "replace") {
+      const value = arrayAnswer(session.answers[q.id], 1)[0] || "";
+      return `<span class="source-sentence">${renderSourceUnderline(q.text)}</span> <span class="bracket-answer">( <input class="blank-input bracket-input" type="text" data-blank="1" data-qid="${q.id}" data-bi="0" value="${esc(value)}" aria-label="括号内填写替换答案" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="填写答案"> )</span>`;
+    }
     const value = session.answers[q.id];
     const vals = q.type === "pattern" && typeof value === "string" && q.answers.length === 1 ? [value] : arrayAnswer(value, q.answers.length);
     return q.text.split(/(\{\{\d+\}\})/).map(part => {
@@ -676,6 +686,9 @@
   }
 
   function textWithAnswers(q) {
+    if (q.type === "replace") {
+      return `<span class="source-sentence">${renderSourceUnderline(q.text)}</span> <span class="bracket-answer reference-bracket">( <mark class="inline-answer">${esc(q.answers[0][0])}</mark> )</span>`;
+    }
     return q.text.split(/(\{\{\d+\}\})/).map(part => {
       const m = part.match(/^\{\{(\d+)\}\}$/);
       return m ? `<mark class="inline-answer">${esc(q.answers[Number(m[1]) - 1][0])}</mark>` : esc(part);
@@ -756,6 +769,7 @@
       if (!withOptions) return " Listening question · 选择最佳答案";
       return `<div class="browse-options">${q.options.map((o, i) => `<span><i>${LETTERS[i]}</i>${esc(o)}</span>`).join("")}</div>`;
     }
+    if (q.type === "replace") return `<p class="browse-text">${renderSourceUnderline(q.text)}</p>`;
     return `<p class="browse-text">${esc(q.text.replace(/\{\{(\d+)\}\}/g, "______"))}</p>${q.zh ? `<p class="browse-zh">${esc(q.zh)}</p>` : ""}`;
   }
 
@@ -891,7 +905,7 @@
       </section>
 
       <section class="about-card">
-        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.8</span></div>
+        <div class="card-title"><div><h2>题库说明</h2><p>内容范围与答案来源</p></div><span class="version">V1.9</span></div>
         <div class="about-counts">${counts.map(x => `<span><b>${x.n}</b><small>${esc(BANK.typeMeta[x.type].label)}</small></span>`).join("")}<span><b>${QUESTIONS.length}</b><small>总计</small></span></div>
         <ul><li><b>听力范围：</b>《全新版大学进阶英语·视听说教程 1（第二版）》前四课——Unit 1 Identity、Unit 2 Sports、Unit 3 The Night、Unit 4 Fashion；对应教材 PART V TEST YOUR LISTENING。</li><li>听力答案为上述教材照片中的手写勾选整理；原声音频未随照片提供，网站朗读不能替代原声听辨。</li><li><b>语言练习范围：</b>Unit 1–4 的 1.1、1.2 与第 3 部分 Sentence Patterns。</li><li>1.1、1.2 与 Sentence Patterns 的参考答案已按最新一组蓝色手写照片逐项校正；判分同时兼容少量合理的拼写与语法变体，参考答案以照片写法为先。</li><li><b>词库：</b>保留教材原词库的全部词条，点击任一词条可看中文含义；当前练习会用到的答案词按答案顺序排在最前面，多余选项排在后面。随机练习时，这份试卷抽到的答案词排在前面并保持该试卷顺序。</li><li>所有作答与设置保存在浏览器本机，不上传服务器。</li></ul>
       </section>`;

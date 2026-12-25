@@ -150,36 +150,36 @@
   // 1.2 Replace the underlined part.
   const replace = [
     // Unit 1
-    { id:"r-u1-01", type:"replace", unit:"u1", section:"1.2 同义替换", no:1, text:"I'm a tech fan and {{1}} Apple products for their cool designs.", answers:[["am big on","big on","be big on"]] },
-    { id:"r-u1-02", type:"replace", unit:"u1", section:"1.2 同义替换", no:2, text:"Instead of going to school, this disabled man taught himself {{1}} to college level.", answers:[["all the way"]] },
-    { id:"r-u1-03", type:"replace", unit:"u1", section:"1.2 同义替换", no:3, text:"If you ask me what is my {{1}} for becoming a teacher, I think I've always dreamed of becoming one because teaching is a creative job.", answers:[["motivation"]] },
-    { id:"r-u1-04", type:"replace", unit:"u1", section:"1.2 同义替换", no:4, text:"I personally don't believe that there's a way of {{1}} how successful a little kid will become twenty years from now.", answers:[["predicting"]] },
-    { id:"r-u1-05", type:"replace", unit:"u1", section:"1.2 同义替换", no:5, text:"I made up my mind to study computer science and became {{1}}.", answers:[["hooked","was hooked","got hooked"]] },
-    { id:"r-u1-06", type:"replace", unit:"u1", section:"1.2 同义替换", no:6, text:"He will not easily give up and will continue his {{1}} happiness.", answers:[["pursuit of"]] },
-    { id:"r-u1-07", type:"replace", unit:"u1", section:"1.2 同义替换", no:7, text:"The questions were so {{1}} that he easily passed the test.", answers:[["elementary"]] },
-    { id:"r-u1-08", type:"replace", unit:"u1", section:"1.2 同义替换", no:8, text:"My father taught me to play {{1}} music on the flute when I was ten.", answers:[["folk"]] },
-    { id:"r-u1-09", type:"replace", unit:"u1", section:"1.2 同义替换", no:9, text:"Since the debate, it seems that Dr. Smith's point of view has {{1}}.", answers:[["taken over"]] },
+    { id:"r-u1-01", type:"replace", unit:"u1", section:"1.2 同义替换", no:1, text:"I'm a tech fan and [[really like]] Apple products for their cool designs.", answers:[["big on","am big on","be big on"]] },
+    { id:"r-u1-02", type:"replace", unit:"u1", section:"1.2 同义替换", no:2, text:"Instead of going to school, this disabled man taught himself [[through]] to college level.", answers:[["all the way"]] },
+    { id:"r-u1-03", type:"replace", unit:"u1", section:"1.2 同义替换", no:3, text:"If you ask me what is my [[reason]] for becoming a teacher, I think I've always dreamed of becoming one because teaching is a creative job.", answers:[["motivation"]] },
+    { id:"r-u1-04", type:"replace", unit:"u1", section:"1.2 同义替换", no:4, text:"I personally don't believe that there's a way of [[telling in advance]] how successful a little kid will become twenty years from now.", answers:[["predicting"]] },
+    { id:"r-u1-05", type:"replace", unit:"u1", section:"1.2 同义替换", no:5, text:"I made up my mind to study computer science and became [[extremely interested]].", answers:[["hooked","was hooked","got hooked"]] },
+    { id:"r-u1-06", type:"replace", unit:"u1", section:"1.2 同义替换", no:6, text:"He will not easily give up and will continue his [[long search for]] happiness.", answers:[["pursuit of"]] },
+    { id:"r-u1-07", type:"replace", unit:"u1", section:"1.2 同义替换", no:7, text:"The questions were so [[simple]] that he easily passed the test.", answers:[["elementary"]] },
+    { id:"r-u1-08", type:"replace", unit:"u1", section:"1.2 同义替换", no:8, text:"My father taught me to play [[traditional music]] on the flute when I was ten.", answers:[["folk"]] },
+    { id:"r-u1-09", type:"replace", unit:"u1", section:"1.2 同义替换", no:9, text:"Since the debate, it seems that Dr. Smith's point of view has [[become dominant]].", answers:[["taken over"]] },
 
     // Unit 2
-    { id:"r-u2-01", type:"replace", unit:"u2", section:"1.2 同义替换", no:1, text:"I'll never {{1}} the little restaurant again! Their food made me sick.", answers:[["set foot in"]] },
-    { id:"r-u2-02", type:"replace", unit:"u2", section:"1.2 同义替换", no:2, text:"Setting goals can help to strengthen your motivation and {{1}} of your life.", answers:[["take charge","take charge of"]] },
-    { id:"r-u2-03", type:"replace", unit:"u2", section:"1.2 同义替换", no:3, text:"I wasn't really interested in math, but I {{1}}.", answers:[["muddled through"]] },
-    { id:"r-u2-04", type:"replace", unit:"u2", section:"1.2 同义替换", no:4, text:"Just {{1}}, and I'm going to call an ambulance.", answers:[["stay put"]] },
-    { id:"r-u2-05", type:"replace", unit:"u2", section:"1.2 同义替换", no:5, text:"I threw a birthday party last Friday night, and Steve, as usual, had his girlfriend {{1}}.", answers:[["in tow"]] },
+    { id:"r-u2-01", type:"replace", unit:"u2", section:"1.2 同义替换", no:1, text:"I'll never [[go to]] the little restaurant again! Their food made me sick.", answers:[["set foot in"]] },
+    { id:"r-u2-02", type:"replace", unit:"u2", section:"1.2 同义替换", no:2, text:"Setting goals can help to strengthen your motivation and [[gain control]] of your life.", answers:[["take charge","take charge of"]] },
+    { id:"r-u2-03", type:"replace", unit:"u2", section:"1.2 同义替换", no:3, text:"I wasn't really interested in math, but I [[managed to do it somehow]].", answers:[["muddled through"]] },
+    { id:"r-u2-04", type:"replace", unit:"u2", section:"1.2 同义替换", no:4, text:"Just [[stay where you are]], and I'm going to call an ambulance.", answers:[["stay put"]] },
+    { id:"r-u2-05", type:"replace", unit:"u2", section:"1.2 同义替换", no:5, text:"I threw a birthday party last Friday night, and Steve, as usual, had his girlfriend [[with him]].", answers:[["in tow"]] },
 
     // Unit 3
-    { id:"r-u3-01", type:"replace", unit:"u3", section:"1.2 同义替换", no:1, text:"Baby boomers refer to those born after World War II when births {{1}} in America.", answers:[["surged"]] },
-    { id:"r-u3-02", type:"replace", unit:"u3", section:"1.2 同义替换", no:2, text:"Over time Steven Spielberg gained fame as a Hollywood director and {{1}} in the film industry.", answers:[["made it big","make it big"]] },
-    { id:"r-u3-03", type:"replace", unit:"u3", section:"1.2 同义替换", no:3, text:"{{1}}, civilians (平民) are going to suffer great losses in war.", answers:[["definitely"]] },
-    { id:"r-u3-04", type:"replace", unit:"u3", section:"1.2 同义替换", no:4, text:"Hundreds and thousands of people {{1}} their country after the civil war broke out in Syria.", answers:[["fled"]] },
-    { id:"r-u3-05", type:"replace", unit:"u3", section:"1.2 同义替换", no:5, text:"Hitler was the leader of the Nazi party, commanding German forces {{1}} World War II.", answers:[["throughout"]] },
+    { id:"r-u3-01", type:"replace", unit:"u3", section:"1.2 同义替换", no:1, text:"Baby boomers refer to those born after World War II when births [[increased suddenly]] in America.", answers:[["surged"]] },
+    { id:"r-u3-02", type:"replace", unit:"u3", section:"1.2 同义替换", no:2, text:"Over time Steven Spielberg gained fame as a Hollywood director and [[became very successful]] in the film industry.", answers:[["make it big","made it big"]] },
+    { id:"r-u3-03", type:"replace", unit:"u3", section:"1.2 同义替换", no:3, text:"[[Without doubt]], civilians (平民) are going to suffer great losses in war.", answers:[["definitely"]] },
+    { id:"r-u3-04", type:"replace", unit:"u3", section:"1.2 同义替换", no:4, text:"Hundreds and thousands of people [[escaped out of]] their country after the civil war broke out in Syria.", answers:[["fled"]] },
+    { id:"r-u3-05", type:"replace", unit:"u3", section:"1.2 同义替换", no:5, text:"Hitler was the leader of the Nazi party, commanding German forces [[during the whole period of]] World War II.", answers:[["throughout"]] },
 
     // Unit 4
-    { id:"r-u4-01", type:"replace", unit:"u4", section:"1.2 同义替换", no:1, text:"Bar hopping (连续光顾几家酒吧) is {{1}} to footballers on the eve of a big game.", answers:[["off limits"]] },
-    { id:"r-u4-02", type:"replace", unit:"u4", section:"1.2 同义替换", no:2, text:"{{1}} the tomatoes were green, but when they were ripe they turned bright red.", answers:[["At first","at first"]] },
-    { id:"r-u4-03", type:"replace", unit:"u4", section:"1.2 同义替换", no:3, text:"Have you contacted the {{1}} owner of this house? Did he sell it directly to you?", answers:[["previous"]] },
-    { id:"r-u4-04", type:"replace", unit:"u4", section:"1.2 同义替换", no:4, text:"I caught the flight all because of the ride you gave me. → I caught the flight {{1}} the ride you gave me.", answers:[["thanks to"]] },
-    { id:"r-u4-05", type:"replace", unit:"u4", section:"1.2 同义替换", no:5, text:"Mary, I think you'd better change into something more {{1}} for your job interview.", answers:[["appropriate"]] }
+    { id:"r-u4-01", type:"replace", unit:"u4", section:"1.2 同义替换", no:1, text:"Bar hopping (连续光顾几家酒吧) is [[an absolute no-no]] to footballers on the eve of a big game.", answers:[["off limits"]] },
+    { id:"r-u4-02", type:"replace", unit:"u4", section:"1.2 同义替换", no:2, text:"[[In the beginning]] the tomatoes were green, but when they were ripe they turned bright red.", answers:[["At first","at first"]] },
+    { id:"r-u4-03", type:"replace", unit:"u4", section:"1.2 同义替换", no:3, text:"Have you contacted the [[former]] owner of this house? Did he sell it directly to you?", answers:[["previous"]] },
+    { id:"r-u4-04", type:"replace", unit:"u4", section:"1.2 同义替换", no:4, text:"I caught the flight [[all because of]] the ride you gave me.", answers:[["thanks to"]] },
+    { id:"r-u4-05", type:"replace", unit:"u4", section:"1.2 同义替换", no:5, text:"Mary, I think you'd better change into something more [[suitable]] for your job interview.", answers:[["appropriate"]] }
   ];
 
   // Sentence Patterns。checks 的层级为：空 → 同义词组 → 任一词根/词组。

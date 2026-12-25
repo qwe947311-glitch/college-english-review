@@ -538,6 +538,13 @@ button:disabled { cursor: not-allowed; }
 .blank-input::placeholder { color: #bba99f; opacity: 1; -webkit-text-fill-color: #bba99f; font: italic 400 10px var(--sans); }
 .blank-input:focus { background: var(--accent-soft); border-color: var(--accent-deep); }
 .blank-input.long { width: min(24em, 100%); min-width: 15em; font-style: italic; }
+.source-sentence { font: inherit; }
+.source-underline { padding: 0 1px 1px; color: var(--ink); font-weight: 600; text-decoration-line: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.8px; text-underline-offset: 4px; background: linear-gradient(to top, rgba(180,76,54,.08), transparent 58%); }
+.bracket-answer { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: var(--ink-2); font: 500 13px var(--sans); white-space: nowrap; }
+.bracket-answer .bracket-input { width: min(11em, 48vw); margin: 0 2px; font-family: var(--sans); font-size: 13px; }
+.reference-bracket { white-space: normal; }
+.reference-bracket .inline-answer { font: 700 14px var(--sans); }
+.browse-text .source-underline { text-decoration-color: var(--accent); }
 .tip-line { display: flex; align-items: flex-start; gap: 6px; margin: 13px 0 0; padding-top: 11px; border-top: 1px dashed var(--line); color: var(--ink-3); font-size: 10px; line-height: 1.55; }
 .tip-line .ico { margin-top: 2px; color: var(--amber); }
 
