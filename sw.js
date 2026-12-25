@@ -1,11 +1,11 @@
 /* 离线缓存：优先联网拿新版本，断网时回退到缓存。 */
-const CACHE = "integrated-english-review-v7";
+const CACHE = "integrated-english-review-v8";
 const ASSETS = [
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/style.css?v=1.6",
-  "./assets/data.js?v=1.6",
-  "./assets/app.js?v=1.6",
+  "./assets/style.v17.css",
+  "./assets/data.v17.js",
+  "./assets/app.v17.js",
   "./assets/icon.svg"
 ];
 

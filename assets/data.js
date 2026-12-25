@@ -93,7 +93,7 @@
     { id:"c-u1-04", type:"cloze", unit:"u1", section:"1.1 选词填空", no:4, text:"Life is full of {{1}}. We should be strong enough to face up to them.", answers:[["challenges"]] },
     { id:"c-u1-05", type:"cloze", unit:"u1", section:"1.1 选词填空", no:5, text:"A great pianist does not succeed overnight. His skills are developed {{1}}.", answers:[["over time"]] },
     { id:"c-u1-06", type:"cloze", unit:"u1", section:"1.1 选词填空", no:6, text:"It is reported that millions of people in the US are not covered by health {{1}}.", answers:[["insurance"]] },
-    { id:"c-u1-07", type:"cloze", unit:"u1", section:"1.1 选词填空", no:7, text:"The party really {{1}} once again when the huge birthday cake was served.", answers:[["come to life","came to life"]] },
+    { id:"c-u1-07", type:"cloze", unit:"u1", section:"1.1 选词填空", no:7, text:"The party really {{1}} once again when the huge birthday cake was served.", answers:[["come to life"]] },
     { id:"c-u1-08", type:"cloze", unit:"u1", section:"1.1 选词填空", no:8, text:"The train must be running late; we should have got to Beijing {{1}}.", answers:[["by now"]] },
     { id:"c-u1-09", type:"cloze", unit:"u1", section:"1.1 选词填空", no:9, text:"How determined one is to achieve one's dream is clearly a sign that can be used to {{1}} success.", answers:[["predict"]] },
     { id:"c-u1-10", type:"cloze", unit:"u1", section:"1.1 选词填空", no:10, text:"Setting a goal and going {{1}} to achieve it can be a great test of one's will and perseverance.", answers:[["all the way"]] },
